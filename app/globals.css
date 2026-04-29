@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream:     #F7F2E8;
+  --espresso:  #18100A;
+  --brown:     #3A1F0E;
+  --orange:    #CF5F26;
+  --sand:      #C6AF94;
+  --sand-lt:   #EAE0D0;
+  --white:     #FDFAF4;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Jost", system-ui, sans-serif; background-color: var(--cream); color: var(--espresso); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.font-display { font-family: "Cormorant Garamond", Georgia, serif; }
+
+@keyframes heroZoom { from { transform: scale(1.07); } to { transform: scale(1); } }
+.animate-hero-zoom { animation: heroZoom 10s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.animate-ticker { animation: ticker 28s linear infinite; }
+
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(0); opacity: 0; transform-origin: top; }
+  60%     { transform: scaleY(1); opacity: 1; transform-origin: top; }
+}
+.animate-scroll-pulse { animation: scrollPulse 2.4s ease-in-out infinite; }
+
+.drink-overlay { opacity: 0; transition: opacity 0.4s ease; }
+.drink-card:hover .drink-overlay { opacity: 1; }
+.drink-info { transform: translateY(12px); opacity: 0; transition: transform 0.4s ease, opacity 0.4s ease; }
+.drink-card:hover .drink-info { transform: translateY(0); opacity: 1; }
+
+.img-zoom { transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+.group:hover .img-zoom { transform: scale(1.05); }
+
+.star-shape { clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+
+.nav-link::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--orange); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+.nav-link:hover::after { transform:scaleX(1); }
