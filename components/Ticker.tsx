@@ -1,23 +1,52 @@
 import { TICKER_ITEMS } from "@/lib/data";
+import Marquee from "./Marquee";
 
-export default function Ticker() {
-  // Duplicate so the seamless loop works
-  const all = [...TICKER_ITEMS, ...TICKER_ITEMS];
+const ROW_A = TICKER_ITEMS;
+const ROW_B = [...TICKER_ITEMS].reverse();
 
+function Row({
+  items,
+  reverse = false,
+  italic = false,
+}: {
+  items: readonly string[];
+  reverse?: boolean;
+  italic?: boolean;
+}) {
   return (
-    <div className="overflow-hidden bg-espresso py-3.5 border-t border-white/5">
-      <div className="animate-ticker flex whitespace-nowrap w-max">
-        {all.map((item, i) => (
+    <Marquee reverse={reverse} className="py-1.5">
+      {items.map((item, i) => (
+        <span
+          key={`${item}-${i}`}
+          className="inline-flex items-center gap-7 px-7"
+        >
           <span
-            key={i}
-            className="inline-flex items-center gap-5 px-9 text-[10px] font-normal tracking-[0.22em] uppercase text-sand/40"
-            style={{ fontFamily: "Jost, system-ui, sans-serif" }}
+            className={`font-display text-[clamp(28px,3.6vw,52px)] leading-none whitespace-nowrap ${
+              italic
+                ? "italic text-offwhite font-light"
+                : "text-offwhite/55 font-light"
+            }`}
+            style={{ fontFamily: "Cormorant Garamond, Georgia, serif" }}
           >
             {item}
-            <span className="w-1 h-1 rounded-full bg-orange flex-shrink-0" />
           </span>
-        ))}
+          <span className="w-1.5 h-1.5 rounded-full bg-orange flex-shrink-0" />
+        </span>
+      ))}
+    </Marquee>
+  );
+}
+
+export default function Ticker() {
+  return (
+    <div className="bg-espresso border-y border-white/[0.06] py-6 md:py-9 overflow-hidden relative">
+      <div className="space-y-1">
+        <Row items={ROW_A} />
+        <Row items={ROW_B} reverse italic />
       </div>
+      {/* Edge fades */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 md:w-40 bg-gradient-to-r from-espresso to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 md:w-40 bg-gradient-to-l from-espresso to-transparent" />
     </div>
   );
 }

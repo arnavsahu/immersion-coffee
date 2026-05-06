@@ -146,7 +146,7 @@ export const SIGNATURE_DRINKS: SignatureDrink[] = [
     description: "Ceremonial matcha · strawberry · oat milk foam",
     rank: "Bestseller #2",
     imageUrl:
-      "https://images.unsplash.com/photo-1515823662972-da6a2ab8ca47?w=700&q=85",
+      "https://images.unsplash.com/photo-1545518514-ce8448f542b3?w=700&q=85",
     imageAlt: "Strawberry Matcha at Immersion Coffee",
   },
   {
@@ -154,7 +154,7 @@ export const SIGNATURE_DRINKS: SignatureDrink[] = [
     description: "House vanilla bean · double ristretto · silky microfoam",
     rank: "Bestseller #3",
     imageUrl:
-      "https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=700&q=85",
+      "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=700&q=85",
     imageAlt: "Vanilla Bean Flat White at Immersion Coffee",
   },
 ];
